@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <defs>
+    <linearGradient id="wfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#1E78FF"/>
+      <stop offset="100%" stop-color="#0F52D6"/>
+    </linearGradient>
+    <filter id="wfGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background Grid -->
+  <rect width="400" height="240" rx="16" fill="#0D1B45" fill-opacity="0.6"/>
+  <path d="M40 0v240M120 0v240M200 0v240M280 0v240M360 0v240M0 60h400M0 120h400M0 180h400" stroke="#112556" stroke-width="1" stroke-dasharray="2 4"/>
+
+  <!-- Workflow Pipeline Connectors -->
+  <path d="M70 120 C120 120, 120 60, 170 60 L230 60 C280 60, 280 120, 330 120" stroke="url(#wfGrad)" stroke-width="3" fill="none"/>
+  <path d="M70 120 C120 120, 120 180, 170 180 L230 180 C280 180, 280 120, 330 120" stroke="url(#wfGrad)" stroke-width="3" fill="none"/>
+  <line x1="70" y1="120" x2="330" y2="120" stroke="#00E5FF" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <!-- Trigger Node -->
+  <g transform="translate(70, 120)">
+    <circle r="26" fill="#112556" stroke="#00E5FF" stroke-width="2.5" filter="url(#wfGlow)"/>
+    <text y="4" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#00E5FF">TRIGGER</text>
+  </g>
+
+  <!-- Action Node 1 (CRM Sync) -->
+  <g transform="translate(200, 60)">
+    <rect x="-35" y="-18" width="70" height="36" rx="8" fill="#112556" stroke="#1E78FF" stroke-width="2"/>
+    <text y="4" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" font-weight="600" fill="#FFFFFF">CRM Webhook</text>
+  </g>
+
+  <!-- Action Node 2 (AI Qualifier) -->
+  <g transform="translate(200, 120)">
+    <circle r="22" fill="#08122F" stroke="#00E5FF" stroke-width="2"/>
+    <text y="3" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="9" font-weight="800" fill="#00E5FF">AI SYNC</text>
+  </g>
+
+  <!-- Action Node 3 (Fulfillment) -->
+  <g transform="translate(200, 180)">
+    <rect x="-35" y="-18" width="70" height="36" rx="8" fill="#112556" stroke="#1E78FF" stroke-width="2"/>
+    <text y="4" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" font-weight="600" fill="#FFFFFF">Auto-Deploy</text>
+  </g>
+
+  <!-- Outcome Node -->
+  <g transform="translate(330, 120)">
+    <circle r="26" fill="#112556" stroke="#10B981" stroke-width="2.5"/>
+    <text y="4" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" fill="#10B981">EXECUTE</text>
+  </g>
+</svg>

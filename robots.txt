@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# LLM Crawler direct context
+# Sitemaps
+Sitemap: https://drbrandify.com/sitemap.xml
